@@ -1,6 +1,8 @@
 package com.anona.users
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -18,14 +20,21 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
-            AnonaApp()
+            AnonaApp {
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://t.me/AnonaUsers_bot?start=register")
+                )
+                startActivity(intent)
+            }
         }
     }
 }
 
 @Composable
-fun AnonaApp() {
+fun AnonaApp(onTelegramClick: () -> Unit) {
     val background = Color(0xFF090B12)
     val accent = Color(0xFF9D8CFF)
 
@@ -73,7 +82,7 @@ fun AnonaApp() {
         }
 
         Button(
-            onClick = { },
+            onClick = onTelegramClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(58.dp),
